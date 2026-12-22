@@ -44,6 +44,9 @@
   --largura-maxima: 480px;
   --altura-campo: 48px;
   --altura-botao: 56px;
+  --altura-botao-deitado: 44px;
+  --tamanho-anel-deitado: 104px;
+  --tamanho-anel-contando: 208px;
   --largura-borda: 1px;
   --largura-selecao: 2px;
   --tamanho-anel: 272px;
@@ -303,4 +306,98 @@ button.discreto {
 
 .botoes {
   flex-direction: column;
+}
+
+/* iPhone na horizontal: os dois contadores ficam lado a lado.
+   (A medida de 500px fica aqui porque o @media não aceita variáveis.) */
+@media (orientation: landscape) and (max-height: 500px) {
+  body {
+    padding:
+      calc(var(--espaco-1) + var(--area-topo))
+      calc(var(--espaco-1) + var(--area-direita))
+      calc(var(--espaco-1) + var(--area-base))
+      calc(var(--espaco-1) + var(--area-esquerda));
+  }
+
+  h1 {
+    display: none;
+  }
+
+  .contadores {
+    max-width: none;
+    flex-direction: row;
+    gap: var(--espaco-2);
+  }
+
+  .contador {
+    flex: 1;
+    min-width: 0;
+    gap: var(--espaco-1);
+    padding: var(--espaco-2);
+  }
+
+  /* Anel pequeno ao escolher o tempo, grande durante a contagem */
+  .mostrador {
+    max-width: var(--tamanho-anel-deitado);
+  }
+
+  .contador[data-estado="contando"] .mostrador,
+  .contador[data-estado="pausado"] .mostrador {
+    max-width: var(--tamanho-anel-contando);
+    margin: auto 0;
+  }
+
+  .tempo {
+    font-size: var(--fonte-nome);
+  }
+
+  .tempo.longo {
+    font-size: var(--fonte-texto);
+  }
+
+  .contador[data-estado="contando"] .tempo,
+  .contador[data-estado="pausado"] .tempo {
+    font-size: var(--fonte-tempo-longo);
+  }
+
+  .contador[data-estado="contando"] .tempo.longo,
+  .contador[data-estado="pausado"] .tempo.longo {
+    font-size: var(--fonte-titulo);
+  }
+
+  .mensagem {
+    min-height: 0;
+    font-size: var(--fonte-legenda);
+  }
+
+  .nome,
+  input,
+  button,
+  button.discreto {
+    min-height: var(--altura-botao-deitado);
+  }
+
+  /* Sem o título de cada campo; a indicação h, min, seg fica dentro dele */
+  .campo {
+    font-size: 0;
+  }
+
+  .campo input {
+    font-size: var(--fonte-texto);
+  }
+
+  /* Zerar e Iniciar lado a lado */
+  .botoes {
+    flex-direction: row-reverse;
+    margin-top: auto;
+  }
+}
+
+/* Deitado em iPhone pequeno: letra menor para "20 min" caber numa linha só */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
+  .atalhos button {
+    padding: 0;
+    font-size: var(--fonte-legenda);
+    white-space: nowrap;
+  }
 }

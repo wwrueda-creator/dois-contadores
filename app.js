@@ -245,9 +245,23 @@ function criarContador(destino, chave) {
   atualizar(); // se o tempo acabou com a página fechada, mostra "Tempo esgotado"
 }
 
+// Com o iPhone deitado os títulos dos campos somem, então a indicação vai dentro deles.
+// A condição é a mesma do estilo.css.
+const deitado = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
+
+function ajustarIndicacoes() {
+  Object.entries({ horas: 'h', minutos: 'min', segundos: 'seg' }).forEach(([parte, sigla]) => {
+    document.querySelectorAll(`[data-parte="${parte}"]`).forEach((campo) => {
+      campo.placeholder = deitado.matches ? sigla : '0';    });
+  });
+}
+
+deitado.addEventListener('change', ajustarIndicacoes);
+
 const destino = document.getElementById('contadores');
 criarContador(destino, 'doisContadores.1');
 criarContador(destino, 'doisContadores.2');
+ajustarIndicacoes();
 
 // Uso sem internet. Só funciona em endereço https ou no próprio computador (localhost).
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
