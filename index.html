@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dois Contadores</title>
+
+  <!-- Instalação no iPhone. As cores aqui e no manifesto precisam ser escritas
+       por extenso, porque o navegador as lê antes do estilo.css. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dois Contadores">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <link rel="apple-touch-icon" sizes="180x180" href="icones/icone-180.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="icones/icone-167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icones/icone-152.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icones/icone-32.png">
+
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Dois Contadores</h1>
+  <main id="contadores" class="contadores"></main>
+
+  <!-- Molde do componente: o app.js faz uma cópia para cada cronômetro. -->
+  <template id="molde-contador">
+    <section class="contador">
+      <input data-parte="nome" class="nome" type="text" autocomplete="off" placeholder="Nome do evento" aria-label="Nome do evento">
+
+      <div class="mostrador">
+        <svg class="anel" aria-hidden="true">
+          <circle class="trilho"></circle>
+          <circle data-parte="progresso" class="progresso" pathLength="100"></circle>
+        </svg>
+        <div class="centro">
+          <p data-parte="tempo" class="tempo">00:00</p>
+          <p data-parte="mensagem" class="mensagem" role="status"></p>
+        </div>
+      </div>
+
+      <div data-parte="atalhos" class="atalhos">
+        <button data-minutos="5" type="button">5 min</button>
+        <button data-minutos="10" type="button">10 min</button>
+        <button data-minutos="15" type="button">15 min</button>
+        <button data-minutos="20" type="button">20 min</button>
+      </div>
+
+      <div data-parte="duracao" class="duracao">
+        <label class="campo">
+          Horas
+          <input data-parte="horas" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="99" placeholder="0">
+        </label>
+        <label class="campo">
+          Minutos
+          <input data-parte="minutos" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="59" placeholder="0">
+        </label>
+        <label class="campo">
+          Segundos
+          <input data-parte="segundos" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="59" placeholder="0">
+        </label>
+      </div>
+
+      <div class="botoes">
+        <button data-parte="principal" class="principal" type="button">Iniciar</button>
+        <button data-parte="zerar" class="discreto" type="button">Zerar</button>
+      </div>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

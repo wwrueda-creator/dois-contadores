@@ -1,0 +1,306 @@
+/* Tema escuro (padrão) */
+:root {
+  color-scheme: dark;
+
+  /* Cores */
+  --cor-fundo: #000000;
+  --cor-cartao: rgba(28, 28, 30, 0.72);
+  --cor-borda: rgba(255, 255, 255, 0.08);
+  --cor-texto: #f5f5f7;
+  --cor-texto-secundario: #a1a1a6;
+  --cor-campo: rgba(118, 118, 128, 0.24);
+  --cor-destaque-1: #64d2ff;
+  --cor-destaque-2: #bf9bff;
+  --cor-texto-destaque: #000000;
+  --cor-aviso: #ff6961;
+  --cor-brilho-1: rgba(100, 210, 255, 0.24);
+  --cor-brilho-2: rgba(191, 155, 255, 0.24);
+
+  /* Espaçamentos (múltiplos de 8px) */
+  --espaco-1: 8px;
+  --espaco-2: 16px;
+  --espaco-3: 24px;
+  --espaco-4: 32px;
+
+  /* Áreas seguras do iPhone (entalhe e barra inferior) */
+  --area-topo: env(safe-area-inset-top, 0px);
+  --area-direita: env(safe-area-inset-right, 0px);
+  --area-base: env(safe-area-inset-bottom, 0px);
+  --area-esquerda: env(safe-area-inset-left, 0px);
+
+  /* Fontes */
+  --fonte-sistema: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --fonte-numeros: ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --fonte-legenda: 13px;
+  --fonte-texto: 17px;
+  --fonte-nome: 24px;
+  --fonte-titulo: 32px;
+  --fonte-tempo: 64px;
+  --fonte-tempo-longo: 48px;
+  --peso-medio: 600;
+  --peso-forte: 700;
+
+  /* Tamanhos */
+  --largura-maxima: 480px;
+  --altura-campo: 48px;
+  --altura-botao: 56px;
+  --largura-borda: 1px;
+  --largura-selecao: 2px;
+  --tamanho-anel: 272px;
+  --espessura-anel: 8px;
+  --raio-campo: 16px;
+  --raio-cartao: 32px;
+  --raio-botao: 999px;
+  --raio-brilho: 480px;
+  --desfoque: 24px;
+  --largura-pulso: 16px;
+
+  /* Pulso no fim da contagem (8 segundos, como o sino) */
+  --duracao-pulso: 1.6s;
+  --repeticoes-pulso: 5;
+}
+
+/* Tema claro: entra sozinho quando o iPhone está no modo claro */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --cor-fundo: #f2f2f7;
+    --cor-cartao: rgba(255, 255, 255, 0.72);
+    --cor-borda: rgba(0, 0, 0, 0.08);
+    --cor-texto: #1c1c1e;
+    --cor-texto-secundario: #5e5e63;
+    --cor-destaque-1: #005f7f;
+    --cor-destaque-2: #6e45c2;
+    --cor-texto-destaque: #ffffff;
+    --cor-aviso: #b3261e;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding:
+    calc(var(--espaco-2) + var(--area-topo))
+    calc(var(--espaco-2) + var(--area-direita))
+    calc(var(--espaco-4) + var(--area-base))
+    calc(var(--espaco-2) + var(--area-esquerda));
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-sistema);
+  font-size: var(--fonte-texto);
+}
+
+/* Brilhos ao fundo, para a transparência dos cartões aparecer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle var(--raio-brilho) at 0 20%, var(--cor-brilho-1), transparent),
+    radial-gradient(circle var(--raio-brilho) at 100% 80%, var(--cor-brilho-2), transparent);
+}
+
+h1,
+.contadores {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: var(--espaco-2);
+  font-size: var(--fonte-titulo);
+  font-weight: var(--peso-forte);
+}
+
+.contadores {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.contador {
+  --destaque: var(--cor-destaque-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3);
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+  -webkit-backdrop-filter: blur(var(--desfoque));
+  backdrop-filter: blur(var(--desfoque));
+}
+
+.contador:nth-child(2) {
+  --destaque: var(--cor-destaque-2);
+}
+
+.contador.pulsando {
+  border-color: var(--destaque);
+  animation: pulsar var(--duracao-pulso) ease-in-out var(--repeticoes-pulso);
+}
+
+@keyframes pulsar {
+  50% {
+    box-shadow:
+      0 0 var(--largura-pulso) var(--destaque),
+      inset 0 0 var(--largura-pulso) var(--destaque);
+  }
+}
+
+/* Quem pediu menos movimento no iPhone vê só a borda colorida */
+@media (prefers-reduced-motion: reduce) {
+  .contador.pulsando {
+    animation: none;
+  }
+}
+
+input {
+  width: 100%;
+  min-height: var(--altura-campo);
+  padding: var(--espaco-1);
+  border: 0;
+  border-radius: var(--raio-campo);
+  background: var(--cor-campo);
+  color: var(--cor-texto);
+  font: inherit;
+  text-align: center;
+}
+
+input::placeholder {
+  color: var(--cor-texto-secundario);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: var(--espessura-anel) solid var(--destaque);
+}
+
+.nome {
+  color: var(--destaque);
+  font-size: var(--fonte-nome);
+  font-weight: var(--peso-medio);
+}
+
+.mostrador {
+  position: relative;
+  width: 100%;
+  max-width: var(--tamanho-anel);
+  aspect-ratio: 1;
+}
+
+.anel {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* o anel começa no alto */
+}
+
+.anel circle {
+  cx: 50%;
+  cy: 50%;
+  r: calc(50% - var(--espessura-anel) / 2);
+  fill: none;
+  stroke-width: var(--espessura-anel);
+}
+
+.trilho {
+  stroke: var(--cor-campo);
+}
+
+.progresso {
+  stroke: var(--destaque);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+}
+
+.centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tempo {
+  margin: 0;
+  font-family: var(--fonte-numeros);
+  font-size: var(--fonte-tempo);
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+
+.tempo.longo {
+  font-size: var(--fonte-tempo-longo);
+}
+
+.mensagem {
+  min-height: var(--espaco-3);
+  margin: 0;
+  color: var(--cor-aviso);
+  font-weight: var(--peso-medio);
+}
+
+.atalhos,
+.duracao,
+.botoes {
+  display: flex;
+  gap: var(--espaco-1);
+  width: 100%;
+}
+
+.campo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  min-width: 0;
+  color: var(--cor-texto-secundario);
+  font-size: var(--fonte-legenda);
+  text-align: center;
+}
+
+.campo input {
+  font-size: var(--fonte-nome);
+}
+
+button {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--altura-botao);
+  border: 0;
+  border-radius: var(--raio-botao);
+  background: var(--cor-campo);
+  color: var(--cor-texto);
+  font: inherit;
+  font-weight: var(--peso-medio);
+}
+
+button.principal {
+  background: var(--destaque);
+  color: var(--cor-texto-destaque);
+}
+
+button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 var(--largura-selecao) var(--destaque);
+  color: var(--destaque);
+}
+
+button.discreto {
+  min-height: var(--altura-campo);
+  background: transparent;
+  color: var(--cor-texto-secundario);
+}
+
+.botoes {
+  flex-direction: column;
+}
